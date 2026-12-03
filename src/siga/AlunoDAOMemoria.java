@@ -10,6 +10,14 @@ public class AlunoDAOMemoria implements AlunoDAO {
 
     private final Map<String, Aluno> armazem = new LinkedHashMap<>();
 
+    /**
+     * Guarda o aluno em memória(nada é gravado em disco).
+     *
+     * @param aluno aluno a ser guardado; não pode ser nulo
+     * @throws IllegalStateException se já existir um aluno com a mesma
+     *                               matrícula; o aluno antigo não é substituído
+     * @throws NullPointerException  se {@code aluno} for nulo
+     */
     @Override
     public void inserir(Aluno aluno) {
         if (armazem.containsKey(aluno.getMatricula())) {
